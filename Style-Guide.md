@@ -9,6 +9,7 @@ Additionally, this project compiles for both macOS Mojave (10.14) and Ubuntu Bio
 * For macOS, the `i386-elf-gcc` package is installed via [Homebrew](https://brew.sh/).
 * For Ubuntu, the GNU C++ Compiler (GCC) is required, but a link to `gcc`, `ld` and `gdb` will need to be created with the format `i386-elf-*` where `*` represents `gcc`, `ld`, and `gdb`.
 * For both macOS and Ubuntu, nasm will need to be installed using the appropriate package manager (i.e. `brew` or `apt`). Additionally, `qemu` and `make` will need to be installed in order to properly run, debug, and distribute Panix. Once again, this can be installed using the appropriate package manager.
+* All documentation will be generated using Doxygen. (Once again, this can be installed for both macOS and Ubuntu using their respective package managers). The appropriate Doxygen header will be provided below as an example of how to document classes as well as functions. We recommend installing the "Doxygen Documentation Generator" plugin for Visual Studio Code, which can be found [here](https://marketplace.visualstudio.com/items?itemName=cschlosser.doxdocgen).
 
 ## Header Files
 ### Self-Contained Headers
@@ -21,6 +22,20 @@ Additionally, this project compiles for both macOS Mojave (10.14) and Ubuntu Bio
 
 ### Functions and #include Order
 
+### Doxygen Header
+```
+/**
+ * @file *.h
+ * @author Keeton Feavel and James Osborne
+ * @brief 
+ * @version 0.1
+ * @date 2019-03-05
+ * 
+ * @copyright Copyright (c) 2019
+ * 
+ */
+```
+Both source and header files need to include this Doxygen header. The `@file` tag should accurately reflect the filename of the associated `.cpp` or `.h` file. The `@brief` tag should provide a brief description of the header and the associated class within. For the source file, the description `[Class-name] definitions file` will suffice. The `@version` and `@date` tags should be updated appropriately as well as the copyright year. ***This section regarding copyright and version is subject to change.***
 
 ## Scoping
 ### Namespaces
@@ -48,6 +63,21 @@ Additionally, this project compiles for both macOS Mojave (10.14) and Ubuntu Bio
 ### Function Overloading
 
 ### Default Arguments
+
+### Doxygen Header
+For all functions, the following Doxygen header should be used to properly document its parameters and usage. An example function has also been provided.
+```
+/**
+ * @brief 
+ * 
+ * @param x 
+ * @return int 
+ */
+int function(bool x) {
+    return false;
+}
+```
+This header was automatically generated using the "Doxygen Documentation Generator" plugin for Visual Studio, which will automatically generate this header according to this style guide. If you are using a different editor, save the basic header as a code snippet, or keep in mind that the Doxygen header needs to include a `@brief`, `@param` (as appropriate), a `@return` (as appropriate) and must sit directly above the function declaration in the header file.
 
 ## Naming Conventions
 ### General Naming Guidelines
